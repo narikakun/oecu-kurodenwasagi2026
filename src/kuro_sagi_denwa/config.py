@@ -62,7 +62,7 @@ def _device_env(name: str) -> str | int | None:
 @dataclass(frozen=True)
 class Settings:
     api_key: str
-    live_model: str = "gpt-live-1"
+    live_model: str = "gpt-live-1.2"
     live_backend_model: str = "gpt-6-luna"
     live_web_search: bool = True
     live_voice: str = "meridian"
@@ -101,7 +101,7 @@ class Settings:
     def from_env(cls) -> "Settings":
         return cls(
             api_key=os.getenv("OPENAI_API_KEY", "").strip(),
-            live_model=os.getenv("LIVE_MODEL", "gpt-live-1").strip(),
+            live_model=os.getenv("LIVE_MODEL", "gpt-live-1.2").strip(),
             live_backend_model=os.getenv(
                 "LIVE_BACKEND_MODEL", "gpt-6-luna"
             ).strip(),
